@@ -23,7 +23,15 @@
   }
 }
 
+.head {
+  display: flex;
+  justify-content: flex-end;
+}
+
 .primary {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
   padding: 7px 14px;
   border: 1px solid var(--accent);
   border-radius: 6px;

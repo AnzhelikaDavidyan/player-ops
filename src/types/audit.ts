@@ -1,6 +1,7 @@
 export type Role = 'admin' | 'crm' | 'support'
 
 export type AuditAction =
+  | 'player.create'
   | 'player.status'
   | 'limits.update'
   | 'bonus.assign'

@@ -1,0 +1,150 @@
+@use '@/shared/styles/mixins' as *;
+
+.back {
+  align-self: flex-start;
+  color: var(--muted);
+  text-decoration: none;
+  @include focus-ring;
+
+  &:hover {
+    color: var(--fg);
+  }
+}
+
+.card {
+  @include card-surface(20px);
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  max-width: 760px;
+
+  header {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+
+    h2 {
+      font-size: 1.25rem;
+    }
+    p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+  }
+
+  fieldset {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px 16px;
+    margin: 0;
+    padding: 16px 0 0;
+    border: 0;
+    border-top: 1px solid var(--line);
+
+    @include breakpoint(sm) {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  legend {
+    float: left; // puts the legend inside the grid instead of on the border
+    grid-column: 1 / -1;
+    width: 100%;
+    padding: 0;
+    color: var(--muted);
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    padding-top: 16px;
+    border-top: 1px solid var(--line);
+  }
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+
+  label {
+    font-size: 0.82rem;
+    font-weight: 500;
+  }
+
+  input,
+  select {
+    width: 100%;
+    min-width: 0;
+    min-height: 40px;
+    padding: 7px 9px;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    background: var(--surface);
+    color: var(--fg);
+    @include focus-ring;
+
+    &[aria-invalid='true'] {
+      border-color: var(--bad);
+    }
+  }
+
+  small {
+    color: var(--muted);
+    font-size: 0.78rem;
+  }
+}
+
+.error {
+  color: var(--bad) !important;
+}
+
+.formError {
+  margin: 0;
+  padding: 10px 12px;
+  border: 1px solid var(--bad);
+  border-radius: 6px;
+  color: var(--bad);
+}
+
+%button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 7px 14px;
+  border-radius: 6px;
+  font-weight: 500;
+  text-decoration: none;
+  cursor: pointer;
+  @include focus-ring;
+}
+
+.primary {
+  @extend %button;
+  border: 1px solid var(--accent);
+  background: var(--accent);
+  color: var(--accent-fg);
+
+  &:disabled {
+    opacity: 0.6;
+    cursor: progress;
+  }
+}
+
+.secondary {
+  @extend %button;
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--fg);
+
+  &:hover {
+    background: var(--surface-2);
+  }
+}

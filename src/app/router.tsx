@@ -1,4 +1,5 @@
 import { createBrowserRouter } from 'react-router'
+import { AddPlayerPage } from '@/features/players/pages/AddPlayerPage'
 import { PlayersPage } from '@/features/players/pages/PlayersPage'
 import { PlayerProfilePage } from '@/features/profile/pages/PlayerProfilePage'
 import { ComingSoon } from '@/shared/ui/ComingSoon'
@@ -25,6 +26,12 @@ export const router = createBrowserRouter(
           path: 'players',
           handle: handle('Players'),
           element: <PlayersPage />,
+        },
+        {
+          // Static segments outrank :playerId, so this never reads as an ID.
+          path: 'players/new',
+          handle: handle('Add player'),
+          element: <AddPlayerPage />,
         },
         {
           path: 'players/:playerId',

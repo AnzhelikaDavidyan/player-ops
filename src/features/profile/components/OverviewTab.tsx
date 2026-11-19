@@ -8,6 +8,7 @@ import { LoadError, LoadingRows } from './TabStates'
 import styles from './Profile.module.scss'
 
 const ACTION_LABELS = {
+  'player.create': 'Player created',
   'player.status': 'Status changed',
   'limits.update': 'Limits saved',
   'bonus.assign': 'Bonus assigned',

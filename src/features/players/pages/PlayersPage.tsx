@@ -1,3 +1,4 @@
+import { Link } from 'react-router'
 import { PAGE_SIZE, useGetPlayersQuery } from '../api/playersApi'
 import { Pager } from '../components/Pager'
 import { PlayersFilters } from '../components/PlayersFilters'
@@ -22,6 +23,12 @@ export function PlayersPage() {
 
   return (
     <>
+      <div className={styles.head}>
+        <Link className={styles.primary} to="/players/new">
+          + Add player
+        </Link>
+      </div>
+
       <PlayersFilters
         filters={filters}
         onChange={setFilters}
