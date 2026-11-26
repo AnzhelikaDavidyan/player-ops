@@ -1,0 +1,35 @@
+@use '@/shared/styles/mixins' as *;
+
+.dialog {
+  @include card-surface(20px);
+  width: min(520px, calc(100vw - 32px));
+  color: var(--fg);
+  box-shadow: 0 12px 40px rgb(0 0 0 / 0.25);
+
+  &::backdrop {
+    background: rgb(0 0 0 / 0.45);
+  }
+
+  h2 {
+    margin-bottom: 10px;
+    font-size: 1.1rem;
+  }
+
+  footer {
+    display: flex;
+    flex-direction: row-reverse;
+    gap: 8px;
+    margin-top: 18px;
+  }
+}
+
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  color: var(--fg);
+
+  p {
+    margin: 0;
+  }
+}

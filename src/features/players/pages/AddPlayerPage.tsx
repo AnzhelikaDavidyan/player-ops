@@ -1,9 +1,12 @@
 import { zodResolver } from '@hookform/resolvers/zod'
-import { useId, type ReactNode } from 'react'
-import { useForm, type FieldError } from 'react-hook-form'
+import { useForm } from 'react-hook-form'
 import { Link, useNavigate } from 'react-router'
 import { useAppSelector } from '@/app/hooks'
 import { selectRole } from '@/features/session/sessionSlice'
+import { useUnsavedChangesGuard } from '@/shared/hooks/useUnsavedChangesGuard'
+import { Field } from '@/shared/ui/form/Field'
+import form from '@/shared/ui/form/Form.module.scss'
+import { UnsavedChangesDialog } from '@/shared/ui/UnsavedChangesDialog'
 import { COUNTRIES, VIP_TIERS } from '@/types'
 import {
   useCreatePlayerMutation,
@@ -30,13 +33,14 @@ export function AddPlayerPage() {
     register,
     handleSubmit,
     setError,
-    formState: { errors, isSubmitting },
+    formState: { errors, isSubmitting, isDirty },
   } = useForm<NewPlayerInput, unknown, NewPlayerValues>({
     resolver: zodResolver(newPlayerSchema),
     defaultValues: newPlayerDefaults(),
     // Quiet while typing the first time; live once a field has been left.
     mode: 'onTouched',
   })
+  const { blocker, allowNavigation } = useUnsavedChangesGuard(isDirty)
 
   const onSubmit = async (values: NewPlayerValues) => {
     try {
@@ -55,6 +59,7 @@ export function AddPlayerPage() {
         player: toPlayer(values),
         role,
       }).unwrap()
+      allowNavigation()
       navigate(`/players/${player.id}`, { replace: true })
     } catch {
       setError('root', {
@@ -173,63 +178,25 @@ export function AddPlayerPage() {
         </fieldset>
 
         {errors.root && (
-          <p className={styles.formError} role="alert">
+          <p className={form.formError} role="alert">
             {errors.root.message}
           </p>
         )}
 
         <footer>
-          <Link className={styles.secondary} to="/players">
+          <Link className={form.secondary} to="/players">
             Cancel
           </Link>
           <button
             type="submit"
-            className={styles.primary}
+            className={form.primary}
             disabled={isSubmitting}
           >
             {isSubmitting ? 'Saving…' : 'Create player'}
           </button>
         </footer>
       </form>
+      <UnsavedChangesDialog blocker={blocker} />
     </>
-  )
-}
-
-interface ControlProps {
-  id: string
-  'aria-invalid': boolean
-  'aria-describedby': string | undefined
-}
-
-interface FieldProps {
-  label: string
-  error: FieldError | undefined
-  hint?: string
-  /** Renders the control with the ids that tie it to its label and messages. */
-  children: (props: ControlProps) => ReactNode
-}
-
-function Field({ label, error, hint, children }: FieldProps) {
-  const id = useId()
-  const hintId = hint ? `${id}-hint` : undefined
-  const errorId = error ? `${id}-error` : undefined
-
-  return (
-    <div className={styles.field}>
-      <label htmlFor={id}>{label}</label>
-      {children({
-        id,
-        'aria-invalid': Boolean(error),
-        'aria-describedby':
-          [errorId, hintId].filter(Boolean).join(' ') || undefined,
-      })}
-      {error ? (
-        <small id={errorId} className={styles.error}>
-          {error.message}
-        </small>
-      ) : (
-        hint && <small id={hintId}>{hint}</small>
-      )}
-    </div>
   )
 }

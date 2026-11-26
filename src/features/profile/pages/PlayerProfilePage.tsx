@@ -1,10 +1,10 @@
 import { Link, useLocation, useParams } from 'react-router'
 import { useGetPlayerQuery } from '@/features/players/api/playersApi'
 import { isNotFound } from '@/shared/api/baseApi'
-import { ComingSoon } from '@/shared/ui/ComingSoon'
 import { BonusesTab } from '../components/BonusesTab'
 import { OverviewTab } from '../components/OverviewTab'
 import { PlayerHeader } from '../components/PlayerHeader'
+import { LimitsTab } from '../components/LimitsTab'
 import { LoadError, LoadingRows } from '../components/TabStates'
 import { TransactionsTab } from '../components/TransactionsTab'
 import {
@@ -95,9 +95,7 @@ export function PlayerProfilePage() {
       <div key={player.id}>
         {tab === 'overview' && <OverviewTab playerId={player.id} />}
         {tab === 'transactions' && <TransactionsTab playerId={player.id} />}
-        {tab === 'limits' && (
-          <ComingSoon task="The limits form (T6)" when="Day 5" />
-        )}
+        {tab === 'limits' && <LimitsTab player={player} />}
         {tab === 'bonuses' && <BonusesTab playerId={player.id} />}
       </div>
     </>

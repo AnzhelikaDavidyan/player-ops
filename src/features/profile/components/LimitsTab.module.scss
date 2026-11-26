@@ -1,0 +1,174 @@
+@use '@/shared/styles/mixins' as *;
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 18px 20px 20px;
+}
+
+.head {
+  h2 {
+    font-size: 1.05rem;
+  }
+  p {
+    margin: 2px 0 0;
+    color: var(--muted);
+    font-size: 0.88rem;
+  }
+}
+
+%banner {
+  margin: 0;
+  padding: 9px 12px;
+  border: 1px solid;
+  border-radius: 6px;
+  font-size: 0.88rem;
+}
+
+.notice {
+  @extend %banner;
+  border-color: var(--warn);
+  color: var(--warn);
+}
+
+.success {
+  @extend %banner;
+  border-color: var(--good);
+  color: var(--good);
+}
+
+.legend {
+  float: left; // inside the grid instead of on the border
+  grid-column: 1 / -1;
+  width: 100%;
+  padding: 0;
+  color: var(--muted);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.grid,
+.reason {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+
+  @include breakpoint(md) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  @include breakpoint(sm) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.reason {
+  grid-template-columns: minmax(0, 1fr) !important;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+}
+
+.cell {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.unitInput {
+  position: relative;
+
+  input {
+    padding-right: 42px !important;
+    font-variant-numeric: tabular-nums;
+  }
+  span {
+    position: absolute;
+    top: 50%;
+    right: 10px;
+    transform: translateY(-50%);
+    color: var(--muted);
+    font-size: 0.82rem;
+    pointer-events: none;
+  }
+}
+
+%delta {
+  font-size: 0.75rem;
+  font-weight: 600;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.down {
+  @extend %delta;
+  color: var(--good);
+}
+
+.up {
+  @extend %delta;
+  color: var(--warn);
+}
+
+.pending {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  margin: 0;
+  padding: 6px 8px;
+  border-radius: 6px;
+  background: var(--surface-2);
+  color: var(--info);
+  font-size: 0.8rem;
+}
+
+.foot {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+}
+
+.planHead {
+  margin-bottom: 4px;
+  color: var(--muted);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.planList {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  li {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 6px 0;
+    border-bottom: 1px solid var(--line);
+    font-variant-numeric: tabular-nums;
+  }
+  small {
+    display: block;
+    color: var(--muted);
+  }
+  s {
+    color: var(--muted);
+  }
+}
+
+.muted {
+  color: var(--muted);
+  font-size: 0.85rem;
+}

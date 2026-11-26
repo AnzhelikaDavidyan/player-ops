@@ -1,9 +1,10 @@
 import { Link, useLocation } from 'react-router'
 import { isNotFound } from '@/shared/api/baseApi'
-import { formatDateTime, formatEurWhole } from '@/shared/lib/format'
-import type { AuditAction, Limits } from '@/types'
+import { formatDateTime } from '@/shared/lib/format'
+import { LIMIT_KEYS, type AuditAction } from '@/types'
 import { useGetLimitsQuery, useGetPlayerHistoryQuery } from '../api/profileApi'
 import { tabSearch } from '../hooks/useProfileParams'
+import { formatLimit, LIMIT_META } from '../model/limits'
 import { LoadError, LoadingRows } from './TabStates'
 import styles from './Profile.module.scss'
 
@@ -16,14 +17,6 @@ const ACTION_LABELS = {
   'bonus.update': 'Bonus edited',
   'bonus.status': 'Bonus status',
 } as const satisfies Record<AuditAction, string>
-
-const LIMIT_ROWS: { key: keyof Limits; label: string; minutes?: true }[] = [
-  { key: 'depositDaily', label: 'Daily deposit limit' },
-  { key: 'depositWeekly', label: 'Weekly deposit limit' },
-  { key: 'depositMonthly', label: 'Monthly deposit limit' },
-  { key: 'lossMonthly', label: 'Monthly loss limit' },
-  { key: 'sessionMinutes', label: 'Session length', minutes: true },
-]
 
 interface OverviewTabProps {
   playerId: string
@@ -95,12 +88,20 @@ function LimitsOnFile({ playerId }: OverviewTabProps) {
         <LoadError what="the limits" onRetry={refetch} />
       ) : data ? (
         <ul className={styles.list}>
-          {LIMIT_ROWS.map(({ key, label, minutes }) => {
-            const value = Number(data[key])
+          {LIMIT_KEYS.map((key) => {
+            const raise = data.pending?.[key]
             return (
               <li key={key}>
-                <span>{label}</span>
-                <b>{minutes ? `${value} min` : formatEurWhole(value)}</b>
+                <span className={styles.stack}>
+                  <span>{LIMIT_META[key].label} limit</span>
+                  {raise && (
+                    <small>
+                      {formatLimit(key, raise.to)} from{' '}
+                      {formatDateTime(raise.effectiveAt)}
+                    </small>
+                  )}
+                </span>
+                <b>{formatLimit(key, data[key])}</b>
               </li>
             )
           })}

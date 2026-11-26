@@ -35,7 +35,8 @@ players, transactions, limits, 6 casino + 5 sport bonuses) and discards your edi
 - React Router data router; route titles live in `handle`
 - Zustand for UI preferences of this browser (theme, columns, saved views), persisted
   to localStorage; server data stays in RTK Query
-- React Hook Form + Zod (forms): installed, used from T6
+- React Hook Form + Zod for forms; rules that depend on context (role, what is in
+  force) build the schema per form
 - SCSS modules; colours are CSS variables, shared blocks are mixins
 - json-server 0.17.4 as the fake backend
 
@@ -46,9 +47,11 @@ src/
   app/        store, typed hooks, router, Layout (sidebar + header)
   features/
     players/  api/ (RTK Query endpoints), hooks/, components/, pages/
-    profile/  player profile: header, tabs on ?tab=, transactions, history, bonuses
+    profile/  player profile: header, tabs on ?tab=, transactions, history, limits
+              form, bonuses; model/ holds the limits rules
     session/  role of the signed-in user
-  shared/     baseApi, uiStore, useDebounce, formatters, small UI (StatusPill…), styles
+  shared/     baseApi, uiStore, hooks, formatters, small UI (StatusPill, Dialog, form
+              Field…), styles
   types/      domain models: Player, Transaction, Limits, Bonus, Assignment, AuditEntry
 scripts/seed.mjs   generates db.json
 ```
@@ -63,5 +66,9 @@ Code is grouped by feature, so everything about players lives in one folder.
       search, loading skeleton, empty and error states, previous page stays visible
 - [x] **T5** UI preferences: Zustand store with persist, theme, column picker, saved views
 - [x] **T3** Player profile: header, tabs and transaction filter in the URL, 404 state
-- [ ] T4 Change status · T6 Limits form
+- [x] **T6** Limits form: daily ≤ weekly ≤ monthly and loss ≤ monthly deposit, cuts
+      apply at once, raises wait a 24 h cooling-off (admin only, reason required),
+      cancel a scheduled raise, review dialog, unsaved-changes guard, conflict check
+      on `updatedAt`, read-only for self-excluded and closed accounts
+- [ ] T4 Change status
 - [ ] T7–T9 Bonuses · T10 Tests and deploy
