@@ -16,7 +16,6 @@ interface PlayerHeaderProps {
 }
 
 export function PlayerHeader({ player }: PlayerHeaderProps) {
-
   return (
     <section className={styles.header} aria-label="Player summary">
       <div className={styles.identity}>
@@ -24,12 +23,13 @@ export function PlayerHeader({ player }: PlayerHeaderProps) {
           <h2>{player.username}</h2>
           <StatusPill status={player.status} />
           <VipChip tier={player.vipTier} />
-          <CopyButton textToCopy={player.id} />
         </div>
         <p className={styles.meta}>
           <span className="mono">{player.id}</span>
+          <CopyButton textToCopy={player.id} label="ID" />
           <span aria-hidden="true">·</span>
           <span>{player.email}</span>
+          <CopyButton textToCopy={player.email} label="Email" />
           <span aria-hidden="true">·</span>
           <span>{player.country}</span>
         </p>
