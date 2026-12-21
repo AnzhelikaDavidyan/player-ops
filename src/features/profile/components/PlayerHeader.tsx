@@ -9,12 +9,14 @@ import { StatusPill } from '@/shared/ui/StatusPill'
 import { VipChip } from '@/shared/ui/VipChip'
 import type { Player } from '@/types'
 import styles from './Profile.module.scss'
+import { CopyButton } from '@/shared/ui/CopyButton'
 
 interface PlayerHeaderProps {
   player: Player
 }
 
 export function PlayerHeader({ player }: PlayerHeaderProps) {
+
   return (
     <section className={styles.header} aria-label="Player summary">
       <div className={styles.identity}>
@@ -22,6 +24,7 @@ export function PlayerHeader({ player }: PlayerHeaderProps) {
           <h2>{player.username}</h2>
           <StatusPill status={player.status} />
           <VipChip tier={player.vipTier} />
+          <CopyButton textToCopy={player.id} />
         </div>
         <p className={styles.meta}>
           <span className="mono">{player.id}</span>

@@ -449,6 +449,21 @@
       "depositsTotal": 22340,
       "netLoss": 12737,
       "currency": "EUR"
+    },
+    {
+      "id": "PL-696952",
+      "username": "anzhelika",
+      "email": "test@gmail.com",
+      "country": "AT",
+      "vipTier": "Bronze",
+      "status": "Pending KYC",
+      "registeredAt": "2026-11-19",
+      "riskScore": 0,
+      "balance": 0,
+      "depositsTotal": 0,
+      "netLoss": 0,
+      "lastLoginAt": "2026-11-19T15:12:20.533Z",
+      "currency": "EUR"
     }
   ],
   "transactions": [
@@ -4392,6 +4407,14 @@
       "action": "limits.update",
       "target": "PL-104382",
       "detail": "Weekly deposit limit lowered on player request"
+    },
+    {
+      "id": "au-835a825b-3a40-478e-acb5-2a72a79f19cc",
+      "at": "2026-11-19T15:12:20.954Z",
+      "role": "admin",
+      "action": "player.create",
+      "target": "PL-696952",
+      "detail": "Added manually: anzhelika (AT, Pending KYC)"
     }
   ]
 }
