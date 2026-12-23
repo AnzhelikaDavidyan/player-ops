@@ -1,0 +1,39 @@
+import { useState } from 'react'
+import { NoteForm } from './NoteForm'
+import styles from './Profile.module.scss'
+import { NotesList } from './NotesList'
+
+export interface Note {
+  id: string
+  text: string
+  createdAt: string
+}
+export function NotesTab({ playerId }: { playerId: string }) {
+  const [notes, setNotes] = useState<Note[]>([])
+
+  const handleAddNote = (text: string) => {
+    const newNote: Note = {
+      id: crypto.randomUUID(),
+      text,
+      createdAt: new Date().toISOString(),
+    }
+    setNotes((prev) => [...prev, newNote])
+  }
+
+  return (
+    <section className={styles.panel}>
+      <header className={styles.panelHead}>
+        <h2>Notes for {playerId}</h2>
+      </header>
+      <NoteForm onAddNote={handleAddNote} />
+
+      {notes.length ? (
+        <NotesList notes={notes} />
+      ) : (
+        <div className={styles.empty}>
+          <p>No notes yet</p>
+        </div>
+      )}
+    </section>
+  )
+}

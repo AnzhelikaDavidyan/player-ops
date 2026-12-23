@@ -7,6 +7,7 @@ export const PROFILE_TABS = [
   { id: 'transactions', label: 'Transactions' },
   { id: 'limits', label: 'Limits' },
   { id: 'bonuses', label: 'Bonuses' },
+  { id: 'notes', label: 'Notes' },
 ] as const
 
 export type ProfileTab = (typeof PROFILE_TABS)[number]['id']

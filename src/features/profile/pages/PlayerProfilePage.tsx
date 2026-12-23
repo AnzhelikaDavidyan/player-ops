@@ -13,6 +13,7 @@ import {
   useProfileParams,
 } from '../hooks/useProfileParams'
 import styles from '../components/Profile.module.scss'
+import { NotesTab } from '../components/NotesTab'
 
 export function PlayerProfilePage() {
   const { playerId = '' } = useParams()
@@ -97,6 +98,7 @@ export function PlayerProfilePage() {
         {tab === 'transactions' && <TransactionsTab playerId={player.id} />}
         {tab === 'limits' && <LimitsTab player={player} />}
         {tab === 'bonuses' && <BonusesTab playerId={player.id} />}
+        {tab === 'notes' && <NotesTab playerId={player.id} />}
       </div>
     </>
   )
