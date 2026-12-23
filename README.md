@@ -18,7 +18,7 @@ players, transactions, limits, 6 casino + 5 sport bonuses) and discards your edi
 
 | Command             | What it does                                   |
 | ------------------- | ---------------------------------------------- |
-| `npm run dev:all`   | App + API together                             |
+| `npm start`         | App + API together (same as `npm run dev:all`) |
 | `npm run dev`       | App only (the UI shows "API offline")          |
 | `npm run api`       | json-server only                               |
 | `npm run seed`      | Rebuild `db.json` from `scripts/seed.mjs`      |
