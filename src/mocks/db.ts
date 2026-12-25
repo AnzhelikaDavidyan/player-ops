@@ -1,12 +1,13 @@
-import seed from '../../db.json'
 import type {
   Assignment,
   AuditEntry,
   Bonus,
   Limits,
+  Note,
   Player,
   Transaction,
 } from '@/types'
+import seed from '../../db.json'
 
 export interface Db {
   players: Player[]
@@ -15,6 +16,7 @@ export interface Db {
   bonuses: Bonus[]
   assignments: Assignment[]
   auditLog: AuditEntry[]
+  notes: Note[]
 }
 
 export type Collection = keyof Db

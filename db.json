@@ -4416,5 +4416,19 @@
       "target": "PL-696952",
       "detail": "Added manually: anzhelika (AT, Pending KYC)"
     }
+  ],
+  "notes": [
+    {
+      "id": "n1",
+      "playerId": "PL-104382",
+      "text": "Called about the withdrawal delay. Resolved.",
+      "createdAt": "2026-12-20T10:15:00.000Z"
+    },
+    {
+      "id": "n2",
+      "playerId": "PL-104382",
+      "text": "Prefers contact by email.",
+      "createdAt": "2026-12-22T16:40:00.000Z"
+    }
   ]
 }

@@ -1,8 +1,3 @@
-import type {
-  BaseQueryFn,
-  FetchArgs,
-  FetchBaseQueryError,
-} from '@reduxjs/toolkit/query'
 import { baseApi, isNotFound } from '@/shared/api/baseApi'
 import type {
   Assignment,
@@ -12,10 +7,16 @@ import type {
   LimitKey,
   Limits,
   LimitValues,
+  Note,
   Role,
   Transaction,
   TransactionType,
 } from '@/types'
+import type {
+  BaseQueryFn,
+  FetchArgs,
+  FetchBaseQueryError,
+} from '@reduxjs/toolkit/query'
 import {
   describePlan,
   formatLimit,
@@ -217,6 +218,33 @@ export const profileApi = baseApi.injectEndpoints({
       query: () => '/bonuses',
       providesTags: [{ type: 'Bonus', id: 'LIST' }],
     }),
+
+    getPlayerNotes: b.query<Note[], string>({
+      query: (playerId) => ({
+        url: '/notes',
+        params: { playerId, _sort: 'createdAt', _order: 'desc' },
+      }),
+      providesTags: (_result, _error, id) => [{ type: 'Note', id }],
+    }),
+    addPlayerNote: b.mutation<Note, Note>({
+      query: (note) => ({
+        url: '/notes',
+        method: 'POST',
+        body: note,
+      }),
+      invalidatesTags: (_result, _error, note) => [
+        { type: 'Note', id: note.playerId },
+      ],
+    }),
+    deletePlayerNote: b.mutation<void, Pick<Note, 'id' | 'playerId'>>({
+      query: ({ id }) => ({
+        url: `/notes/${id}`,
+        method: 'DELETE',
+      }),
+      invalidatesTags: (_result, _error, { playerId }) => [
+        { type: 'Note', id: playerId },
+      ],
+    }),
   }),
 })
 
@@ -228,4 +256,7 @@ export const {
   useGetPlayerHistoryQuery,
   useGetPlayerAssignmentsQuery,
   useGetBonusesQuery,
+  useGetPlayerNotesQuery,
+  useAddPlayerNoteMutation,
+  useDeletePlayerNoteMutation,
 } = profileApi

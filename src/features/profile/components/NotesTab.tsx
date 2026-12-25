@@ -1,27 +1,36 @@
-import { useState } from 'react'
 import { NoteForm } from './NoteForm'
 import styles from './Profile.module.scss'
 import { NotesList } from './NotesList'
+import {
+  useAddPlayerNoteMutation,
+  useDeletePlayerNoteMutation,
+  useGetPlayerNotesQuery,
+} from '../api/profileApi'
+import { LoadError, LoadingRows } from './TabStates'
 
-export interface Note {
-  id: string
-  text: string
-  createdAt: string
-}
 export function NotesTab({ playerId }: { playerId: string }) {
-  const [notes, setNotes] = useState<Note[]>([])
+  const {
+    data: notes = [],
+    isLoading,
+    isError,
+    refetch,
+  } = useGetPlayerNotesQuery(playerId)
+
+  const [addNote] = useAddPlayerNoteMutation()
+  const [deleteNote] = useDeletePlayerNoteMutation()
 
   const handleAddNote = (text: string) => {
-    const newNote: Note = {
+    const newNote = {
       id: crypto.randomUUID(),
+      playerId,
       text,
       createdAt: new Date().toISOString(),
     }
-    setNotes((prev) => [newNote, ...prev])
+    addNote(newNote)
   }
 
   const handleDeleteNote = (noteId: string) => {
-    setNotes((prev) => prev.filter((note) => note.id !== noteId))
+    deleteNote({ id: noteId, playerId })
   }
 
   return (
@@ -33,7 +42,11 @@ export function NotesTab({ playerId }: { playerId: string }) {
       </header>
       <NoteForm onAddNote={handleAddNote} />
 
-      {notes.length ? (
+      {isLoading ? (
+        <LoadingRows label={'loading notes'} rows={3} />
+      ) : isError ? (
+        <LoadError onRetry={refetch} what="the notes" />
+      ) : notes.length ? (
         <NotesList notes={notes} onDeleteNote={handleDeleteNote} />
       ) : (
         <div className={styles.empty}>

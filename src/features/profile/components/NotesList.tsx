@@ -1,5 +1,5 @@
 import styles from './Profile.module.scss'
-import type { Note } from './NotesTab'
+import type { Note } from '@/types'
 import { formatDateTime } from '@/shared/lib/format'
 
 export function NotesList({
