@@ -20,15 +20,21 @@ export function NotesTab({ playerId }: { playerId: string }) {
     setNotes((prev) => [newNote, ...prev])
   }
 
+  const handleDeleteNote = (noteId: string) => {
+    setNotes((prev) => prev.filter((note) => note.id !== noteId))
+  }
+
   return (
     <section className={styles.panel}>
       <header className={styles.panelHead}>
-        <h2>Notes for {playerId}</h2>
+        <h2>
+          Notes for {playerId} {notes.length > 0 && `(${notes.length})`}
+        </h2>
       </header>
       <NoteForm onAddNote={handleAddNote} />
 
       {notes.length ? (
-        <NotesList notes={notes} />
+        <NotesList notes={notes} onDeleteNote={handleDeleteNote} />
       ) : (
         <div className={styles.empty}>
           <p>No notes yet</p>

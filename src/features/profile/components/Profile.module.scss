@@ -160,6 +160,16 @@
   }
 }
 
+.deleteButton {
+  @extend .button;
+  color: var(--bad);
+  cursor: pointer;
+
+  &:hover {
+    border-color: var(--bad);
+  }
+}
+
 .primary {
   padding: 7px 14px;
   border: 1px solid var(--accent);
