@@ -1,13 +1,14 @@
-import styles from './NoteForm.module.scss'
+import styles from './Profile.module.scss'
 import type { Note } from './NotesTab'
+import { formatDateTime } from '@/shared/lib/format'
 
 export function NotesList({ notes }: { notes: Note[] }) {
   return (
-    <ul className={styles.notesList}>
+    <ul className={styles.list}>
       {notes.map((note) => (
-        <li key={note.id} className={styles.noteItem}>
+        <li key={note.id}>
           <p>{note.text}</p>
-          <small>{new Date(note.createdAt).toLocaleString()}</small>
+          <small>{formatDateTime(note.createdAt)}</small>
         </li>
       ))}
     </ul>

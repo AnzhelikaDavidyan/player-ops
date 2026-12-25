@@ -17,7 +17,7 @@ export function NotesTab({ playerId }: { playerId: string }) {
       text,
       createdAt: new Date().toISOString(),
     }
-    setNotes((prev) => [...prev, newNote])
+    setNotes((prev) => [newNote, ...prev])
   }
 
   return (

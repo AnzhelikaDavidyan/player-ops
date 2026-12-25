@@ -10,8 +10,7 @@ export function NoteForm({ onAddNote }: NoteFormProps) {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault()
-    console.log('Note saved:', text)
-    onAddNote(text)
+    onAddNote(text.trim())
     setText('') // Clear the text area after saving
   }
 
