@@ -5,6 +5,7 @@ import {
   useAddPlayerNoteMutation,
   useDeletePlayerNoteMutation,
   useGetPlayerNotesQuery,
+  useUpdatePlayerNoteMutation,
 } from '../api/profileApi'
 import { LoadError, LoadingRows } from './TabStates'
 
@@ -18,19 +19,28 @@ export function NotesTab({ playerId }: { playerId: string }) {
 
   const [addNote] = useAddPlayerNoteMutation()
   const [deleteNote] = useDeletePlayerNoteMutation()
+  const [updateNote] = useUpdatePlayerNoteMutation()
 
-  const handleAddNote = (text: string) => {
+  const handleAddNote = async (text: string) => {
     const newNote = {
       id: crypto.randomUUID(),
       playerId,
       text,
       createdAt: new Date().toISOString(),
     }
-    addNote(newNote)
+    await addNote(newNote).unwrap()
   }
 
   const handleDeleteNote = (noteId: string) => {
     deleteNote({ id: noteId, playerId })
+  }
+
+  const handleSaveNote = async (noteId: string, text: string) => {
+    await updateNote({
+      playerId: playerId,
+      text: text,
+      id: noteId,
+    }).unwrap()
   }
 
   return (
@@ -47,7 +57,11 @@ export function NotesTab({ playerId }: { playerId: string }) {
       ) : isError ? (
         <LoadError onRetry={refetch} what="the notes" />
       ) : notes.length ? (
-        <NotesList notes={notes} onDeleteNote={handleDeleteNote} />
+        <NotesList
+          notes={notes}
+          onDeleteNote={handleDeleteNote}
+          onSaveNote={handleSaveNote}
+        />
       ) : (
         <div className={styles.empty}>
           <p>No notes yet</p>

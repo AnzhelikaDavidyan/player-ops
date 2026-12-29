@@ -1,28 +1,31 @@
-import styles from './Profile.module.scss'
 import type { Note } from '@/types'
-import { formatDateTime } from '@/shared/lib/format'
+import { NoteItem } from './NoteItem'
+import styles from './Profile.module.scss'
+import { useState } from 'react'
 
 export function NotesList({
   notes,
   onDeleteNote,
+  onSaveNote,
 }: {
   notes: Note[]
   onDeleteNote: (noteId: string) => void
+  onSaveNote: (noteId: string, text: string) => Promise<void>
 }) {
+  const [openId, setOpenId] = useState<string | null>(null)
+
   return (
     <ul className={styles.list}>
       {notes.map((note) => (
-        <li key={note.id}>
-          <p>{note.text}</p>
-          <small>{formatDateTime(note.createdAt)}</small>
-          <button
-            type="button"
-            className={styles.deleteButton}
-            onClick={() => onDeleteNote(note.id)}
-          >
-            Delete
-          </button>
-        </li>
+        <NoteItem
+          key={note.id}
+          note={note}
+          onDeleteNote={onDeleteNote}
+          onSaveNote={onSaveNote}
+          isEditing={openId === note.id}
+          onEdit={setOpenId}
+          onCancel={() => setOpenId(null)}
+        />
       ))}
     </ul>
   )

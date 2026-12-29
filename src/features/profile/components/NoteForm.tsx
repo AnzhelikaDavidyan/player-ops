@@ -3,15 +3,25 @@ import form from '@/shared/ui/form/Form.module.scss'
 import styles from './NoteForm.module.scss'
 
 export interface NoteFormProps {
-  onAddNote: (text: string) => void
+  onAddNote: (text: string) => Promise<void>
 }
 export function NoteForm({ onAddNote }: NoteFormProps) {
   const [text, setText] = useState('')
+  const [isSaving, setIsSaving] = useState(false)
+  const [hasError, setHasError] = useState(false)
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
-    onAddNote(text.trim())
-    setText('') // Clear the text area after saving
+    setIsSaving(true)
+    setHasError(false)
+    try {
+      await onAddNote(text.trim())
+      setText('') // Clear the text area after saving
+    } catch {
+      setHasError(true)
+    } finally {
+      setIsSaving(false)
+    }
   }
 
   return (
@@ -29,7 +39,16 @@ export function NoteForm({ onAddNote }: NoteFormProps) {
           {text.length} / 280
         </small>
       </div>
-      <button type="submit" className={form.primary} disabled={!text.trim()}>
+      {hasError && (
+        <p role="alert" className={form.formError}>
+          Could not save the note. Try again.
+        </p>
+      )}
+      <button
+        type="submit"
+        className={form.primary}
+        disabled={!text.trim() || isSaving}
+      >
         Add note
       </button>
     </form>

@@ -232,18 +232,25 @@ export const profileApi = baseApi.injectEndpoints({
         method: 'POST',
         body: note,
       }),
-      invalidatesTags: (_result, _error, note) => [
-        { type: 'Note', id: note.playerId },
-      ],
+      invalidatesTags: (_result, _error, note) =>
+        _error ? [] : [{ type: 'Note', id: note.playerId }],
     }),
     deletePlayerNote: b.mutation<void, Pick<Note, 'id' | 'playerId'>>({
       query: ({ id }) => ({
         url: `/notes/${id}`,
         method: 'DELETE',
       }),
-      invalidatesTags: (_result, _error, { playerId }) => [
-        { type: 'Note', id: playerId },
-      ],
+      invalidatesTags: (_result, _error, { playerId }) =>
+        _error ? [] : [{ type: 'Note', id: playerId }],
+    }),
+    updatePlayerNote: b.mutation<Note, Pick<Note, 'id' | 'playerId' | 'text'>>({
+      query: ({ id, text }) => ({
+        url: `/notes/${id}`,
+        method: 'PATCH',
+        body: { text },
+      }),
+      invalidatesTags: (_result, _error, { playerId }) =>
+        _error ? [] : [{ type: 'Note', id: playerId }],
     }),
   }),
 })
@@ -259,4 +266,5 @@ export const {
   useGetPlayerNotesQuery,
   useAddPlayerNoteMutation,
   useDeletePlayerNoteMutation,
+  useUpdatePlayerNoteMutation,
 } = profileApi
