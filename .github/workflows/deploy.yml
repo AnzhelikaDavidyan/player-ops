@@ -29,6 +29,9 @@ jobs:
           cache: npm
 
       - run: npm ci
+        env:
+          # Only the e2e job needs the Cypress app itself.
+          CYPRESS_INSTALL_BINARY: '0'
 
       - name: Lint
         run: npm run lint
@@ -54,8 +57,53 @@ jobs:
         with:
           path: dist
 
+  # Runs next to `build`, against the dev server and json-server (npm start).
+  e2e:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Cache the Cypress app
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/Cypress
+          key: cypress-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
+
+      - run: npm ci
+
+      # Does nothing when npm ci or the cache already provided it.
+      - run: npx cypress install
+
+      - name: Type-check the tests
+        run: npm run typecheck:e2e
+
+      - name: Start the app and the API
+        run: |
+          npm start > app.log 2>&1 &
+          timeout 60 bash -c 'until curl -sf -o /dev/null http://localhost:5173/api/players/PL-107809; do sleep 1; done' \
+            || { cat app.log; exit 1; }
+
+      - name: Run Cypress
+        run: npm run cy:run -- --browser chrome
+
+      # Cypress takes a screenshot of every failed test.
+      - name: Keep the screenshots of failed tests
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: cypress-screenshots
+          path: cypress/screenshots
+          if-no-files-found: ignore
+
+  # A failed build or a failed e2e test keeps the current site online.
   deploy:
-    needs: build
+    needs: [build, e2e]
     runs-on: ubuntu-latest
     environment:
       name: github-pages
